@@ -1,172 +1,54 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Compare laptop specifications, performance and prices with LapCompare.">
-    <title>LapCompare | Find Your Perfect Laptop</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LapCompare</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="nav">
+    <a href="#" class="logo">LAPCOMPARE.</a>
+    <nav><a href="#home">Home</a><a href="#compare">Compare</a><a href="#about">About</a></nav>
+  </header>
 
-    <!-- Navigation -->
-    <header class="navbar">
-        <a href="#" class="logo">LAP<span>COMPARE.</span></a>
+  <section id="home" class="hero">
+    <div>
+      <h1>Find Your Perfect <span>Laptop.</span></h1>
+      <p>Compare specs, performance, and prices side by side.</p>
+      <a href="#compare" class="btn">Start Comparing →</a>
+    </div>
+    <div class="laptop-box">LC • POWER &amp; PERFORMANCE</div>
+  </section>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#compare">Compare</a>
-            <a href="#about">About</a>
-        </nav>
+  <section id="compare" class="section">
+    <h2>Compare Laptops</h2>
+    <input type="text" id="search" placeholder="Search laptop brand or model...">
+    <div class="grid">
+      <div class="card"><h3>Laptop 01</h3><select id="l1"></select><div id="p1" class="preview">Select a laptop</div></div>
+      <div class="vs">VS</div>
+      <div class="card"><h3>Laptop 02</h3><select id="l2"></select><div id="p2" class="preview">Select a laptop</div></div>
+    </div>
+    <div class="actions">
+      <button id="compareBtn" class="btn">Compare Laptops</button>
+      <button id="resetBtn" class="btn outline">Reset</button>
+      <p id="msg" class="msg"></p>
+    </div>
+    <div id="results" class="hidden">
+      <table>
+        <thead><tr><th>Specification</th><th id="h1"></th><th id="h2"></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p class="note">* Green highlights show the better value.</p>
+    </div>
+  </section>
 
-        <a href="#compare" class="nav-button">Compare Now</a>
-    </header>
+  <section id="about" class="about">
+    <h2>About LapCompare</h2>
+    <p>LapCompare helps you compare important laptop specifications in one place.</p>
+  </section>
 
-    <!-- Hero Section -->
-    <main>
-        <section class="hero" id="home">
-            <div class="hero-content">
-                <span class="tag">THE SMART WAY TO CHOOSE</span>
-
-                <h1>Find Your Perfect<br>
-                    <span>Laptop.</span>
-                </h1>
-
-                <p>
-                    Compare specifications, explore performance
-                    and make smarter laptop buying decisions.
-                </p>
-
-                <a href="#compare" class="primary-button">
-                    Start Comparing <span>→</span>
-                </a>
-            </div>
-
-            <div class="hero-visual">
-                <div class="laptop-art">
-                    <div class="screen">
-                        <div class="screen-content">
-                            <span>LC</span>
-                            <h2>POWER.</h2>
-                            <p>PERFORMANCE.</p>
-                        </div>
-                    </div>
-                    <div class="laptop-base"></div>
-                </div>
-                <div class="floating-label">SMART COMPARISON</div>
-            </div>
-        </section>
-
-        <!-- Comparison Section -->
-        <section class="comparison-section" id="compare">
-
-            <div class="section-heading">
-                <span class="tag">SIDE BY SIDE ANALYSIS</span>
-                <h2>Compare <span>Laptops</span></h2>
-                <p>Select two laptops to explore their specifications.</p>
-            </div>
-
-            <!-- Search -->
-            <div class="search-container">
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search laptop brands or models..."
-                >
-                <span>⌕</span>
-            </div>
-
-            <!-- Laptop Selection -->
-            <div class="selection-container">
-
-                <div class="laptop-select-card">
-                    <div class="laptop-icon">💻</div>
-                    <span class="card-label">LAPTOP 01</span>
-                    <h3>Select First Laptop</h3>
-                    <select id="laptop1">
-                        <option value="">Choose a laptop</option>
-                    </select>
-                    <div id="preview1" class="preview">
-                        Select a laptop to view details
-                    </div>
-                </div>
-
-                <div class="vs">VS</div>
-
-                <div class="laptop-select-card">
-                    <div class="laptop-icon">💻</div>
-                    <span class="card-label">LAPTOP 02</span>
-                    <h3>Select Second Laptop</h3>
-                    <select id="laptop2">
-                        <option value="">Choose a laptop</option>
-                    </select>
-                    <div id="preview2" class="preview">
-                        Select a laptop to view details
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="compare-action">
-                <button id="compareBtn" class="primary-button">
-                    Compare Laptops →
-                </button>
-                <button id="resetBtn" class="reset-button">
-                    Reset
-                </button>
-                <p id="message" class="message"></p>
-            </div>
-
-            <!-- Comparison Results -->
-            <div id="results" class="results hidden">
-
-                <div class="results-heading">
-                    <span class="tag">DETAILED ANALYSIS</span>
-                    <h2>Comparison <span>Results</span></h2>
-                    <p>Explore the specifications side by side.</p>
-                </div>
-
-                <div class="table-wrapper">
-                    <table id="comparisonTable">
-                        <thead>
-                            <tr>
-                                <th>Specifications</th>
-                                <th id="heading1">Laptop 01</th>
-                                <th id="heading2">Laptop 02</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tableBody"></tbody>
-                    </table>
-                </div>
-
-                <p class="table-note">
-                    * Green highlights indicate the better value
-                    for comparable specifications.
-                </p>
-            </div>
-
-        </section>
-
-        <!-- About Section -->
-        <section class="about-section" id="about">
-            <span class="tag">ABOUT LAPCOMPARE</span>
-            <h2>Choose Better. <span>Choose Smarter.</span></h2>
-            <p>
-                LapCompare makes laptop selection easier by
-                bringing important specifications together
-                in one simple comparison platform.
-            </p>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <a href="#home" class="logo">LAP<span>COMPARE.</span></a>
-        <p>© 2026 LapCompare. Built for smarter decisions.</p>
-    </footer>
-
-    <script src="script.js"></script>
+  <footer>© 2026 LapCompare. Built for smarter decisions.</footer>
+  <script src="script.js"></script>
 </body>
 </html>
